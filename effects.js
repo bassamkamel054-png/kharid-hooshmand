@@ -11,3 +11,34 @@ if(!rm&&fp)document.querySelectorAll('.card').forEach(card=>{card.classList.add(
 card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;ry=(px-.5)*9;rx=(.5-py)*9;gx=px*100;gy=py*100;go=1;if(!raf)raf=requestAnimationFrame(render)});card.addEventListener('pointerleave',()=>{rx=ry=go=0;if(!raf)raf=requestAnimationFrame(render)})});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,raw=el.dataset.count||el.textContent.trim(),fa=/[۰-۹]/.test(el.textContent),norm=raw.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/,/g,''),m=norm.match(/^([^\d.-]*)([\d.-]+)(.*)$/);if(!m)return;const val=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,fmt=n=>m[1]+n.toLocaleString(fa?'fa-IR':'en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+m[3];if(rm){el.textContent=fmt(val);return}const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=fmt(val*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.35});
 document.querySelectorAll('[data-count],.stat-number,.counter').forEach(el=>io.observe(el));})();
+
+/* GSMArena-style layout builder */
+(()=>{const inArt=location.pathname.includes('/articles/');const p=inArt?'../':'';
+const header=document.querySelector('header .header-in');
+if(header&&!document.querySelector('.gsm-search')){const s=document.createElement('label');s.className='gsm-search';s.innerHTML='<input type="search" placeholder="جست‌وجوی راهنما و محصول…" aria-label="جست‌وجو"><span>⌕</span>';header.appendChild(s);
+s.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')});}
+if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','articles/best-45w-charger.html'],['فلش مموری','articles/flash-usb-guide.html'],['پاوربانک','articles/powerbank-guide.html'],['هندزفری','articles/earbuds-guide.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['شفافیت','disclosure.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
+if(!document.querySelector('.gsm-wrap')){const wrap=document.createElement('div');wrap.className='gsm-wrap';const mainCol=document.createElement('div');mainCol.className='gsm-main';
+const hero=document.querySelector('.hero'),main=document.querySelector('main');const anchor=hero||main;anchor.before(wrap);
+if(hero)mainCol.appendChild(hero);if(main)mainCol.appendChild(main);wrap.appendChild(mainCol);
+const side=document.createElement('aside');side.className='gsm-side';side.innerHTML=`
+<div class="side-box"><div class="side-head">دسته‌بندی‌ها</div><div class="cat-grid">
+<a href="${p}articles/best-45w-charger.html">شارژر</a><a href="${p}articles/flash-usb-guide.html">فلش مموری</a>
+<a href="${p}articles/powerbank-guide.html">پاوربانک</a><a href="${p}articles/earbuds-guide.html">هندزفری</a>
+<a href="${p}articles/how-to-choose-charger.html">انتخاب شارژر</a><a href="${p}articles/fake-accessories.html">تشخیص تقلبی</a></div></div>
+<div class="side-box"><h3>بهترین پیشنهادهای بررسی‌شده</h3><table class="rank-table"><tr><th>#</th><th>محصول</th><th>ارزان‌تر از بازار</th></tr>
+<tr><td>۱</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313 + کابل</a></td><td>۲۵٫۷٪</td></tr>
+<tr><td>۲</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5321</a></td><td>۱۹٫۵٪</td></tr>
+<tr><td>۳</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313</a></td><td>۱۹٫۲٪</td></tr>
+<tr><td>۴</td><td><a href="${p}articles/best-45w-charger.html">ایکیا SJÖSS</a></td><td>۱۵٫۴٪</td></tr></table></div>
+<div class="side-box"><h3>آخرین راهنماها</h3><ul class="side-list">
+<li><a href="${p}articles/best-45w-charger.html">بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان</a></li>
+<li><a href="${p}articles/how-to-choose-charger.html">راهنمای انتخاب شارژر سریع</a></li>
+<li><a href="${p}articles/flash-usb-guide.html">فلش مموری چقدر ظرفیت لازم دارید؟</a></li>
+<li><a href="${p}articles/powerbank-guide.html">پاوربانک ۱۰۰۰۰ یا ۲۰۰۰۰؟</a></li>
+<li><a href="${p}articles/earbuds-guide.html">قبل از خرید هندزفری بلوتوثی چه بدانیم؟</a></li>
+<li><a href="${p}articles/fake-accessories.html">تشخیص لوازم جانبی تقلبی</a></li></ul></div>
+<div class="side-box"><h3>روش بررسی ما</h3><ul class="side-list">
+<li>فروشنده باید خود دیجی‌کالا باشد</li><li>قیمت با کف بازار ترب مقایسه می‌شود</li>
+<li>تاریخ بررسی کنار هر قیمت نوشته می‌شود</li><li><a href="${p}method.html">جزئیات روش بررسی</a></li></ul></div>`;
+wrap.appendChild(side);}})();
