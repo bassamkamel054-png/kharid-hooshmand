@@ -430,3 +430,15 @@ header{overflow:visible!important}
 .gsm-search input:focus{outline:none!important;box-shadow:none!important}
 .gsm-search:focus-within{box-shadow:none!important;border-color:rgba(255,255,255,.16)!important}
 *:focus-visible{outline:none!important}
+/* Visual audit fixes */
+.search-drop{background:#0a0f1d!important;opacity:1!important}
+.search-drop a{align-items:center}
+.search-drop span{color:#9fb4d8!important}
+header{background:rgba(5,7,14,.96)!important;backdrop-filter:blur(18px)}
+main a.buy,article a.buy,.article a.buy,a.buy{color:#fff!important}
+a.buy *{color:#fff!important}
+.rank-table th,.rank-table td{padding:.45rem .35rem!important;white-space:normal!important}
+.side-box{overflow:visible!important}
+.breadcrumb,.crumb,.meta{color:#c7d2e8!important}
+.card p,.excerpt{color:#c7d2e8!important}
+.chip{margin-bottom:.35rem!important}
