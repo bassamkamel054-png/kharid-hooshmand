@@ -13,18 +13,18 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)retu
 document.querySelectorAll('[data-count],.stat-number,.counter').forEach(el=>io.observe(el));})();
 
 /* GSMArena-style layout builder */
-(()=>{const inArt=location.pathname.includes('/articles/');const p=inArt?'../':'';
+(()=>{const inArt=location.pathname.includes('/articles/')||location.pathname.includes('/categories/');const p=inArt?'../':'';
 const header=document.querySelector('header .header-in');
 if(header&&!document.querySelector('.gsm-search')){const s=document.createElement('label');s.className='gsm-search';s.innerHTML='<input type="search" placeholder="جست‌وجوی راهنما و محصول…" aria-label="جست‌وجو"><span>جستجو</span>';header.appendChild(s);
 s.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')});}
-if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','articles/best-45w-charger.html'],['فلش مموری','articles/flash-usb-guide.html'],['پاوربانک','articles/powerbank-guide.html'],['هندزفری','articles/earbuds-guide.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['شفافیت','disclosure.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
+if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','categories/charger.html'],['فلش مموری','categories/flash.html'],['پاوربانک','categories/powerbank.html'],['هندزفری','categories/earbuds.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['دسته‌بندی‌ها','articles.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
 if(!document.querySelector('.gsm-wrap')){const wrap=document.createElement('div');wrap.className='gsm-wrap';const mainCol=document.createElement('div');mainCol.className='gsm-main';
 const hero=document.querySelector('.hero,.mosaic'),main=document.querySelector('main');const anchor=hero||main;anchor.before(wrap);
 if(hero)mainCol.appendChild(hero);if(main)mainCol.appendChild(main);wrap.appendChild(mainCol);
 const side=document.createElement('aside');side.className='gsm-side';side.innerHTML=`
 <div class="side-box"><div class="side-head">دسته‌بندی‌ها</div><div class="cat-grid">
-<a href="${p}articles/best-45w-charger.html">شارژر</a><a href="${p}articles/flash-usb-guide.html">فلش مموری</a>
-<a href="${p}articles/powerbank-guide.html">پاوربانک</a><a href="${p}articles/earbuds-guide.html">هندزفری</a>
+<a href="${p}categories/charger.html">شارژر</a><a href="${p}categories/flash.html">فلش مموری</a>
+<a href="${p}categories/powerbank.html">پاوربانک</a><a href="${p}categories/earbuds.html">هندزفری</a>
 <a href="${p}articles/how-to-choose-charger.html">انتخاب شارژر</a><a href="${p}articles/fake-accessories.html">تشخیص تقلبی</a></div></div>
 <div class="side-box"><h3>بهترین پیشنهادهای بررسی‌شده</h3><table class="rank-table"><tr><th>#</th><th>محصول</th><th>ارزان‌تر از بازار</th></tr>
 <tr><td>۱</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313 + کابل</a></td><td>۲۵٫۷٪</td></tr>

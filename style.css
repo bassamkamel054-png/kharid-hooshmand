@@ -414,3 +414,7 @@ main.article,main.article.reveal{opacity:1!important;transform:none!important}
 a.buy,a.buy-btn,.buy,.buy *{color:#03131a!important}
 figure.article-figure figcaption{background:#0b1020!important;color:#c9d4ef!important}
 .mosaic{width:100%}
+
+/* Buy button: red, white bold text */
+a.buy,a.buy-btn,.buy{background:#d32f2f!important;color:#fff!important;font-weight:900!important;font-size:1rem!important;padding:.8rem 1.6rem!important;border-radius:12px!important;box-shadow:0 10px 28px rgba(211,47,47,.45)!important;border:none!important}
+a.buy:hover,.buy:hover{background:#b71c1c!important;color:#fff!important}
