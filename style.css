@@ -276,3 +276,27 @@ footer{background:#fff!important;max-width:1050px;margin:0 auto;border-top:1px s
 .footer-in{color:#777!important}
 .footer-in a{color:#555!important}
 @media(max-width:900px){.gsm-wrap{grid-template-columns:1fr}.gsm-side{order:2}.card{grid-template-columns:1fr}.card img{width:100%!important;height:200px!important}.gsm-search{display:none}.gsm-nav{justify-content:center}}
+
+/* GSM fixes v6 */
+.gsm-wrap{box-sizing:border-box}
+.gsm-side{width:310px;min-width:0;position:sticky;top:70px}
+.side-box{min-width:0;overflow:hidden}
+.rank-table{table-layout:fixed}
+.card{grid-template-rows:auto auto 1fr auto;min-height:180px}
+.card img{grid-row:1/-1;grid-column:1;height:100%!important;min-height:180px}
+.card>*:not(img){grid-column:2}
+.card .chip{justify-self:center;align-self:start}
+.hero-collage img{height:150px!important;aspect-ratio:auto!important}
+.eyebrow{color:#b00!important}
+.disclosure,.note{background:#fff8e1!important;color:#5d4037!important;border:1px solid #ffe082!important}
+.disclosure *, .note *{color:#5d4037!important}
+main.article h1{font-size:clamp(1.5rem,3vw,2rem)!important;line-height:1.6;text-align:right}
+figure.article-figure{max-width:480px!important}
+table{font-size:.85rem}
+table td,table th{padding:.5rem .4rem!important}
+.buy,.buy-btn,.btn,.cta{color:#fff!important}
+.buy *,.buy-btn *{color:#fff!important}
+footer,.footer-in,.footer-in a{color:#555!important}
+.icon-tile+h3,.how h3,.method-card h3{color:#333!important}
+.card h3,.card p{text-align:center}
+@media(max-width:900px){.gsm-side{width:auto;position:static}.card img{grid-row:auto;grid-column:1}.card>*:not(img){grid-column:1}}
