@@ -422,3 +422,7 @@ a.buy:hover,.buy:hover{background:#b71c1c!important;color:#fff!important}
 .search-drop a{display:flex;justify-content:space-between;gap:10px;padding:.7rem 1rem;color:#f3f6ff!important;text-decoration:none;font-size:.9rem}
 .search-drop a:hover{background:rgba(0,240,255,.12)}
 .search-drop span{color:#00f0ff;font-size:.8rem;white-space:nowrap}
+header{overflow:visible!important}
+.header-in{overflow:visible!important}
+.gsm-search{overflow:visible!important}
+.search-drop{z-index:9999!important}
