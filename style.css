@@ -209,3 +209,6 @@ figure.article-figure figcaption{text-align:center;margin-top:.6rem}
 .kh-heading-sweep{background-image:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
 .card{overflow:hidden}
 @media(max-width:639px){main.article{width:calc(100% - 1.5rem)!important;margin-inline:auto!important;padding:1.25rem!important}figure.article-figure img{max-height:300px!important;padding:10px!important}}
+figure.article-figure{max-width:640px!important}
+figure.article-figure img{aspect-ratio:4/3!important;max-height:480px!important}
+.card img{padding:8px!important}
