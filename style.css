@@ -395,3 +395,13 @@ main>h2{color:#f3f6ff!important}
 a.buy,a.buy-btn{color:#05070e!important;background:linear-gradient(120deg,#00f0ff,#14b8a6)!important}
 .gsm-nav{justify-content:flex-start!important;max-width:1120px!important;margin:0 auto!important}
 @media(max-width:720px){.card{flex-direction:column!important;align-items:stretch!important}}
+
+/* Gemini Agent final fixes v10 */
+.rank-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+.rank-table a{color:#f3f6ff!important}
+.tagline{background:rgba(255,255,255,.05)!important;color:#93a3c7!important;border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:2px 8px}
+.gsm-search span{color:#031018!important;font-weight:700;font-size:.8rem;padding:.45rem .8rem}
+a.buy,a.buy-btn,.buy{color:#03131a!important}
+figure.article-figure figcaption{background:rgba(255,255,255,.045)!important;color:#c9d4ef!important;text-align:right!important}
+main.article,main.article.reveal{opacity:1!important;transform:none!important}
+.tile img,.card img{background:#fff!important}

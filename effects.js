@@ -15,7 +15,7 @@ document.querySelectorAll('[data-count],.stat-number,.counter').forEach(el=>io.o
 /* GSMArena-style layout builder */
 (()=>{const inArt=location.pathname.includes('/articles/');const p=inArt?'../':'';
 const header=document.querySelector('header .header-in');
-if(header&&!document.querySelector('.gsm-search')){const s=document.createElement('label');s.className='gsm-search';s.innerHTML='<input type="search" placeholder="جست‌وجوی راهنما و محصول…" aria-label="جست‌وجو"><span>⌕</span>';header.appendChild(s);
+if(header&&!document.querySelector('.gsm-search')){const s=document.createElement('label');s.className='gsm-search';s.innerHTML='<input type="search" placeholder="جست‌وجوی راهنما و محصول…" aria-label="جست‌وجو"><span>جستجو</span>';header.appendChild(s);
 s.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')});}
 if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','articles/best-45w-charger.html'],['فلش مموری','articles/flash-usb-guide.html'],['پاوربانک','articles/powerbank-guide.html'],['هندزفری','articles/earbuds-guide.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['شفافیت','disclosure.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
 if(!document.querySelector('.gsm-wrap')){const wrap=document.createElement('div');wrap.className='gsm-wrap';const mainCol=document.createElement('div');mainCol.className='gsm-main';
@@ -43,3 +43,5 @@ const side=document.createElement('aside');side.className='gsm-side';side.innerH
 <li>تاریخ بررسی کنار هر قیمت نوشته می‌شود</li><li><a href="${p}method.html">جزئیات روش بررسی</a></li></ul></div>`;
 wrap.appendChild(side);}})();
 (()=>{document.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.card-body'))return;const img=c.querySelector('img');const body=document.createElement('div');body.className='card-body';[...c.children].filter(el=>el!==img).forEach(el=>body.appendChild(el));c.appendChild(body);});})();
+
+document.querySelectorAll("img").forEach(i=>{i.referrerPolicy="no-referrer";i.loading=i.loading||"lazy"});
