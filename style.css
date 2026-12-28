@@ -300,3 +300,19 @@ footer,.footer-in,.footer-in a{color:#555!important}
 .icon-tile+h3,.how h3,.method-card h3{color:#333!important}
 .card h3,.card p{text-align:center}
 @media(max-width:900px){.gsm-side{width:auto;position:static}.card img{grid-row:auto;grid-column:1}.card>*:not(img){grid-column:1}}
+
+/* GSM fixes v7 */
+header{position:static!important}
+.gsm-wrap a{color:#333!important}
+.gsm-wrap a:hover{color:#c00!important}
+.chip,.badge,.meta,.breadcrumb,.date,figcaption,.logo-sub,.tagline{color:#666!important;background:#eee!important}
+.hero .chip,.eyebrow{background:#eee!important;color:#b00!important}
+a.buy,a.buy-btn,.buy a{color:#fff!important}
+.rank-table th:nth-child(1),.rank-table td:nth-child(1){width:28px}
+.rank-table th:nth-child(3),.rank-table td:nth-child(3){width:86px;text-align:center;white-space:nowrap}
+.rank-table td a{white-space:normal;word-break:break-word}
+.hero-collage img{height:110px!important}
+.hero-stats .stat{padding:.6rem!important}
+.card{min-height:160px}
+.card img{min-height:160px}
+figure.article-figure{max-width:420px!important}
