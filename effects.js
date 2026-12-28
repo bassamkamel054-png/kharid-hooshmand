@@ -19,7 +19,7 @@ if(header&&!document.querySelector('.gsm-search')){const s=document.createElemen
 s.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')});}
 if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','articles/best-45w-charger.html'],['فلش مموری','articles/flash-usb-guide.html'],['پاوربانک','articles/powerbank-guide.html'],['هندزفری','articles/earbuds-guide.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['شفافیت','disclosure.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
 if(!document.querySelector('.gsm-wrap')){const wrap=document.createElement('div');wrap.className='gsm-wrap';const mainCol=document.createElement('div');mainCol.className='gsm-main';
-const hero=document.querySelector('.hero'),main=document.querySelector('main');const anchor=hero||main;anchor.before(wrap);
+const hero=document.querySelector('.hero,.mosaic'),main=document.querySelector('main');const anchor=hero||main;anchor.before(wrap);
 if(hero)mainCol.appendChild(hero);if(main)mainCol.appendChild(main);wrap.appendChild(mainCol);
 const side=document.createElement('aside');side.className='gsm-side';side.innerHTML=`
 <div class="side-box"><div class="side-head">دسته‌بندی‌ها</div><div class="cat-grid">
