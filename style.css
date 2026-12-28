@@ -426,3 +426,7 @@ header{overflow:visible!important}
 .header-in{overflow:visible!important}
 .gsm-search{overflow:visible!important}
 .search-drop{z-index:9999!important}
+.search-drop span{background:none!important;border:none!important;border-radius:0!important;padding:0!important;color:#00f0ff!important;font-size:.8rem}
+.gsm-search input:focus{outline:none!important;box-shadow:none!important}
+.gsm-search:focus-within{box-shadow:none!important;border-color:rgba(255,255,255,.16)!important}
+*:focus-visible{outline:none!important}
