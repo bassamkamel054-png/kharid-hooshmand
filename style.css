@@ -161,3 +161,7 @@ main>h2.is-visible::after{width:120px}
 .reveal{transition-delay:var(--d,0s)}
 @media(max-width:640px){.hero-collage{grid-template-columns:1fr 1fr;gap:10px}.cursor-glow{display:none}}
 @media(prefers-reduced-motion:reduce){.ticker-track,.spec-chip{animation:none!important}}
+/* full-width articles, no ticker */
+.ticker{display:none!important}
+main.article{max-width:none;width:calc(100% - 2rem);margin:1rem auto 3rem;padding:clamp(1.25rem,3.5vw,3rem) clamp(1.25rem,5vw,4.5rem);border-radius:var(--radius-lg)}
+@media(min-width:960px){main.article{padding:2.5rem clamp(2rem,6vw,5.5rem)}}
