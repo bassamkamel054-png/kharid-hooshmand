@@ -45,3 +45,30 @@ wrap.appendChild(side);}})();
 (()=>{document.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.card-body'))return;const img=c.querySelector('img');const body=document.createElement('div');body.className='card-body';[...c.children].filter(el=>el!==img).forEach(el=>body.appendChild(el));c.appendChild(body);});})();
 
 document.querySelectorAll("img").forEach(i=>{i.referrerPolicy="no-referrer";i.loading=i.loading||"lazy"});
+
+/* Site search: index + live dropdown + results page */
+(()=>{const inSub=location.pathname.includes('/articles/')||location.pathname.includes('/categories/');const p=inSub?'../':'';
+const INDEX=[
+{t:'بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان',u:'articles/best-45w-charger.html',k:'شارژر فیلیپس ایکیا 45 وات DLP5313 SJÖSS',c:'شارژر'},
+{t:'راهنمای انتخاب شارژر سریع؛ چند وات لازم دارید؟',u:'articles/how-to-choose-charger.html',k:'شارژر سریع توان وات',c:'شارژر'},
+{t:'فلش مموری چقدر ظرفیت لازم دارید؟',u:'articles/flash-usb-guide.html',k:'فلش مموری ظرفیت کوئین تیم‌گروپ QUARTZ C175',c:'فلش مموری'},
+{t:'پاوربانک ۱۰۰۰۰ یا ۲۰۰۰۰ میلی‌آمپر؟',u:'articles/powerbank-guide.html',k:'پاوربانک بیسوس فیلیپس ظرفیت',c:'پاوربانک'},
+{t:'قبل از خرید هندزفری بلوتوثی چه بدانیم؟',u:'articles/earbuds-guide.html',k:'هندزفری بلوتوثی ناتینگ CMF Buds',c:'هندزفری'},
+{t:'چطور لوازم جانبی تقلبی را تشخیص دهیم؟',u:'articles/fake-accessories.html',k:'تقلبی اصل شارژر کابل فلش',c:'راهنما'},
+{t:'دسته‌بندی شارژر',u:'categories/charger.html',k:'شارژر',c:'دسته‌بندی'},
+{t:'دسته‌بندی فلش مموری',u:'categories/flash.html',k:'فلش مموری',c:'دسته‌بندی'},
+{t:'دسته‌بندی پاوربانک',u:'categories/powerbank.html',k:'پاوربانک',c:'دسته‌بندی'},
+{t:'دسته‌بندی هندزفری بلوتوثی',u:'categories/earbuds.html',k:'هندزفری بلوتوثی',c:'دسته‌بندی'}];
+const norm=s=>s.toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک');
+const find=q=>{q=norm(q.trim());if(!q)return[];return INDEX.filter(x=>norm(x.t+' '+x.k+' '+x.c).includes(q))};
+const box=document.querySelector('.gsm-search');
+if(box){const input=box.querySelector('input');box.style.position='relative';
+const drop=document.createElement('div');drop.className='search-drop';box.appendChild(drop);
+const go=()=>{const q=input.value.trim();if(q)location.href=p+'search.html?q='+encodeURIComponent(q)};
+input.addEventListener('input',()=>{const r=find(input.value);drop.innerHTML=r.map(x=>`<a href="${p}${x.u}"><b>${x.t}</b><span>${x.c}</span></a>`).join('');drop.style.display=r.length?'block':'none'});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+const btn=box.querySelector('span');if(btn){btn.style.cursor='pointer';btn.addEventListener('click',go)}
+document.addEventListener('click',e=>{if(!box.contains(e.target))drop.style.display='none'});}
+const res=document.getElementById('search-results');
+if(res){const q=new URLSearchParams(location.search).get('q')||'';document.getElementById('search-title').textContent=q?`نتایج جستجو برای «${q}»`:'نتایج جستجو';
+const r=find(q);res.innerHTML=r.length?r.map(x=>`<article class="card"><span class="chip">${x.c}</span><h3><a href="${x.u}">${x.t}</a></h3><a class="more" href="${x.u}">مشاهده ←</a></article>`).join(''):'<p>نتیجه‌ای پیدا نشد. کلمه دیگری امتحان کنید؛ مثلاً «شارژر» یا «پاوربانک».</p>';}})();

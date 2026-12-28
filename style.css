@@ -418,3 +418,7 @@ figure.article-figure figcaption{background:#0b1020!important;color:#c9d4ef!impo
 /* Buy button: red, white bold text */
 a.buy,a.buy-btn,.buy{background:#d32f2f!important;color:#fff!important;font-weight:900!important;font-size:1rem!important;padding:.8rem 1.6rem!important;border-radius:12px!important;box-shadow:0 10px 28px rgba(211,47,47,.45)!important;border:none!important}
 a.buy:hover,.buy:hover{background:#b71c1c!important;color:#fff!important}
+.search-drop{position:absolute;top:calc(100% + 8px);right:0;left:0;background:rgba(10,15,29,.97);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;display:none;z-index:200;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.search-drop a{display:flex;justify-content:space-between;gap:10px;padding:.7rem 1rem;color:#f3f6ff!important;text-decoration:none;font-size:.9rem}
+.search-drop a:hover{background:rgba(0,240,255,.12)}
+.search-drop span{color:#00f0ff;font-size:.8rem;white-space:nowrap}
