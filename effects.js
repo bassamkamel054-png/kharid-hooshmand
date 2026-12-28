@@ -42,3 +42,4 @@ const side=document.createElement('aside');side.className='gsm-side';side.innerH
 <li>فروشنده باید خود دیجی‌کالا باشد</li><li>قیمت با کف بازار ترب مقایسه می‌شود</li>
 <li>تاریخ بررسی کنار هر قیمت نوشته می‌شود</li><li><a href="${p}method.html">جزئیات روش بررسی</a></li></ul></div>`;
 wrap.appendChild(side);}})();
+(()=>{document.querySelectorAll('.card').forEach(c=>{if(c.querySelector('.card-body'))return;const img=c.querySelector('img');const body=document.createElement('div');body.className='card-body';[...c.children].filter(el=>el!==img).forEach(el=>body.appendChild(el));c.appendChild(body);});})();
