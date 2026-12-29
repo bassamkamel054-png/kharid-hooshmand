@@ -32,7 +32,6 @@ const side=document.createElement('aside');side.className='gsm-side';side.innerH
 <tr><td>۳</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313</a></td><td>۱۹٫۲٪</td></tr>
 <tr><td>۴</td><td><a href="${p}articles/best-45w-charger.html">ایکیا SJÖSS</a></td><td>۱۵٫۴٪</td></tr></table></div>
 <div class="side-box"><h3>آخرین راهنماها</h3><ul class="side-list">
-<li><a href="${p}articles/philips-dlp2552-powerbank.html">پاوربانک کوچک فیلیپس DLP2552 زیر ۲٫۴ میلیون تومان ارزش خرید دارد؟</a></li>
 <li><a href="${p}articles/baseus-star-lord-30000.html">پاوربانک ۳۰۰۰۰ بیسوس STAR-LORD ارزش خرید دارد؟</a></li>
 <li><a href="${p}articles/best-45w-charger.html">بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان</a></li>
 <li><a href="${p}articles/how-to-choose-charger.html">راهنمای انتخاب شارژر سریع</a></li>
@@ -51,7 +50,6 @@ document.querySelectorAll("img").forEach(i=>{i.referrerPolicy="no-referrer";i.lo
 /* Site search: index + live dropdown + results page */
 (()=>{const inSub=location.pathname.includes('/articles/')||location.pathname.includes('/categories/');const p=inSub?'../':'';
 const INDEX=[
-{t:'پاوربانک کوچک فیلیپس DLP2552 زیر ۲٫۴ میلیون تومان ارزش خرید دارد؟',u:'articles/philips-dlp2552-powerbank.html',k:'پاوربانک فیلیپس DLP2552 کوچک 4900 ظرفیت',c:'پاوربانک'},
 {t:'پاوربانک ۳۰۰۰۰ بیسوس STAR-LORD ارزش خرید دارد؟',u:'articles/baseus-star-lord-30000.html',k:'پاوربانک بیسوس STAR-LORD 30000 ظرفیت سفر',c:'پاوربانک'},
 {t:'بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان',u:'articles/best-45w-charger.html',k:'شارژر فیلیپس ایکیا 45 وات DLP5313 SJÖSS',c:'شارژر'},
 {t:'راهنمای انتخاب شارژر سریع؛ چند وات لازم دارید؟',u:'articles/how-to-choose-charger.html',k:'شارژر سریع توان وات',c:'شارژر'},
