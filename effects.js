@@ -17,14 +17,15 @@ document.querySelectorAll('[data-count],.stat-number,.counter').forEach(el=>io.o
 const header=document.querySelector('header .header-in');
 if(header&&!document.querySelector('.gsm-search')){const s=document.createElement('label');s.className='gsm-search';s.innerHTML='<input type="search" placeholder="جست‌وجوی راهنما و محصول…" aria-label="جست‌وجو"><span>جستجو</span>';header.appendChild(s);
 s.querySelector('input').addEventListener('input',e=>{const q=e.target.value.trim();document.querySelectorAll('.card').forEach(c=>c.style.display=!q||c.textContent.includes(q)?'':'none')});}
-if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','categories/charger.html'],['فلش مموری','categories/flash.html'],['پاوربانک','categories/powerbank.html'],['هندزفری','categories/earbuds.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['دسته‌بندی‌ها','articles.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
+if(!document.querySelector('.gsm-nav')){const nav=document.createElement('div');nav.className='gsm-nav';nav.innerHTML=[['خانه','index.html'],['شارژر','categories/charger.html'],['فلش مموری','categories/flash.html'],['پاوربانک','categories/powerbank.html'],['هندزفری','categories/earbuds.html'],['کابل شارژ','categories/cable.html'],['ماوس بی‌سیم','categories/mouse.html'],['راهنمای خرید','articles.html'],['روش بررسی','method.html'],['دسته‌بندی‌ها','articles.html']].map(x=>`<a href="${p}${x[1]}">${x[0]}</a>`).join('');document.querySelector('header').after(nav);}
 if(!document.querySelector('.gsm-wrap')){const wrap=document.createElement('div');wrap.className='gsm-wrap';const mainCol=document.createElement('div');mainCol.className='gsm-main';
 const hero=document.querySelector('.hero,.mosaic'),main=document.querySelector('main');const anchor=hero||main;anchor.before(wrap);
 if(hero)mainCol.appendChild(hero);if(main)mainCol.appendChild(main);wrap.appendChild(mainCol);
 const side=document.createElement('aside');side.className='gsm-side';side.innerHTML=`
 <div class="side-box"><div class="side-head">دسته‌بندی‌ها</div><div class="cat-grid">
 <a href="${p}categories/charger.html">شارژر</a><a href="${p}categories/flash.html">فلش مموری</a>
-<a href="${p}categories/powerbank.html">پاوربانک</a><a href="${p}categories/earbuds.html">هندزفری</a>
+<a href="${p}categories/powerbank.html">پاوربانک</a><a href="${p}categories/earbuds.html">هندزفری</a><a href="${p}categories/cable.html">کابل شارژ</a>
+<a href="${p}categories/mouse.html">ماوس بی‌سیم</a>
 <a href="${p}articles/how-to-choose-charger.html">انتخاب شارژر</a><a href="${p}articles/fake-accessories.html">تشخیص تقلبی</a></div></div>
 <div class="side-box"><h3>بهترین پیشنهادهای بررسی‌شده</h3><table class="rank-table"><tr><th>#</th><th>محصول</th><th>ارزان‌تر از بازار</th></tr>
 <tr><td>۱</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313 + کابل</a></td><td>۲۵٫۷٪</td></tr>
@@ -32,6 +33,9 @@ const side=document.createElement('aside');side.className='gsm-side';side.innerH
 <tr><td>۳</td><td><a href="${p}articles/best-45w-charger.html">فیلیپس DLP5313</a></td><td>۱۹٫۲٪</td></tr>
 <tr><td>۴</td><td><a href="${p}articles/best-45w-charger.html">ایکیا SJÖSS</a></td><td>۱۵٫۴٪</td></tr></table></div>
 <div class="side-box"><h3>آخرین راهنماها</h3><ul class="side-list">
+<li><a href="${p}articles/mofii-m8-wireless-mouse.html">ماوس بی‌سیم مافی Mofii M8 Silent زیر ۱٫۱ میلیون تومان ارزش خرید دارد؟</a></li>
+<li><a href="${p}articles/anker-a82e2-cable.html">کابل شارژ تایپ‌سی انکر A82E2 توان ۲۴۰ وات زیر ۲ میلیون تومان ارزش خرید دارد؟</a></li>
+<li><a href="${p}articles/philips-dlp2552-powerbank.html">پاوربانک کوچک فیلیپس DLP2552 زیر ۲٫۴ میلیون تومان ارزش خرید دارد؟</a></li>
 <li><a href="${p}articles/baseus-star-lord-30000.html">پاوربانک ۳۰۰۰۰ بیسوس STAR-LORD ارزش خرید دارد؟</a></li>
 <li><a href="${p}articles/best-45w-charger.html">بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان</a></li>
 <li><a href="${p}articles/how-to-choose-charger.html">راهنمای انتخاب شارژر سریع</a></li>
@@ -50,6 +54,9 @@ document.querySelectorAll("img").forEach(i=>{i.referrerPolicy="no-referrer";i.lo
 /* Site search: index + live dropdown + results page */
 (()=>{const inSub=location.pathname.includes('/articles/')||location.pathname.includes('/categories/');const p=inSub?'../':'';
 const INDEX=[
+{t:'ماوس بی‌سیم مافی Mofii M8 Silent زیر ۱٫۱ میلیون تومان ارزش خرید دارد؟',u:'articles/mofii-m8-wireless-mouse.html',k:'ماوس بی سیم مافی Mofii M8 Silent کلیک بی صدا دانگل',c:'ماوس بی‌سیم'},
+{t:'کابل شارژ تایپ‌سی انکر A82E2 توان ۲۴۰ وات زیر ۲ میلیون تومان ارزش خرید دارد؟',u:'articles/anker-a82e2-cable.html',k:'کابل شارژ تایپ سی انکر A82E2 240 وات USB-C',c:'کابل شارژ'},
+{t:'پاوربانک کوچک فیلیپس DLP2552 زیر ۲٫۴ میلیون تومان ارزش خرید دارد؟',u:'articles/philips-dlp2552-powerbank.html',k:'پاوربانک فیلیپس DLP2552 کوچک 4900 ظرفیت',c:'پاوربانک'},
 {t:'پاوربانک ۳۰۰۰۰ بیسوس STAR-LORD ارزش خرید دارد؟',u:'articles/baseus-star-lord-30000.html',k:'پاوربانک بیسوس STAR-LORD 30000 ظرفیت سفر',c:'پاوربانک'},
 {t:'بهترین شارژر ۴۵ وات زیر ۲٫۵ میلیون تومان',u:'articles/best-45w-charger.html',k:'شارژر فیلیپس ایکیا 45 وات DLP5313 SJÖSS',c:'شارژر'},
 {t:'راهنمای انتخاب شارژر سریع؛ چند وات لازم دارید؟',u:'articles/how-to-choose-charger.html',k:'شارژر سریع توان وات',c:'شارژر'},
@@ -60,7 +67,9 @@ const INDEX=[
 {t:'دسته‌بندی شارژر',u:'categories/charger.html',k:'شارژر',c:'دسته‌بندی'},
 {t:'دسته‌بندی فلش مموری',u:'categories/flash.html',k:'فلش مموری',c:'دسته‌بندی'},
 {t:'دسته‌بندی پاوربانک',u:'categories/powerbank.html',k:'پاوربانک',c:'دسته‌بندی'},
-{t:'دسته‌بندی هندزفری بلوتوثی',u:'categories/earbuds.html',k:'هندزفری بلوتوثی',c:'دسته‌بندی'}];
+{t:'دسته‌بندی هندزفری بلوتوثی',u:'categories/earbuds.html',k:'هندزفری بلوتوثی',c:'دسته‌بندی'},
+{t:'دسته‌بندی کابل شارژ',u:'categories/cable.html',k:'کابل شارژ تایپ سی',c:'دسته‌بندی'},
+{t:'دسته‌بندی ماوس بی‌سیم',u:'categories/mouse.html',k:'ماوس بی سیم',c:'دسته‌بندی'}];
 const norm=s=>s.toLowerCase().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/ي/g,'ی').replace(/ك/g,'ک');
 const find=q=>{q=norm(q.trim());if(!q)return[];return INDEX.filter(x=>norm(x.t+' '+x.k+' '+x.c).includes(q))};
 const box=document.querySelector('.gsm-search');
